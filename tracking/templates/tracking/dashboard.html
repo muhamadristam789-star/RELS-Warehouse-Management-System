@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RELS | Ristam Enterprise Logistics System</title>
+    <style>
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f4f6f9;
+        margin: 0;
+        padding: 0;
+        color: #333;
+      }
+      .navbar {
+        background-color: #1a252f;
+        color: white;
+        padding: 15px 30px;
+        font-size: 20px;
+        font-weight: bold;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .container {
+        max-width: 1400px;
+        margin: 30px auto;
+        padding: 0 20px;
+      }
+      .grid-gudang {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+      }
+      .card {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+        border: 1px solid #e1e4e8;
+        display: flex;
+        flex-direction: column;
+      }
+      .card-header {
+        padding: 15px 20px;
+        font-size: 18px;
+        font-weight: bold;
+        color: white;
+      }
+      .bg-blue {
+        background-color: #2980b9;
+      }
+      .bg-green {
+        background-color: #27ae60;
+      }
+      .bg-orange {
+        background-color: #e67e22;
+      }
+      .bg-purple {
+        background-color: #9b59b6;
+      }
+      .card-body {
+        padding: 20px;
+        text-align: center;
+        background: #fff;
+        border-bottom: 1px solid #e1e4e8;
+      }
+      .display-4 {
+        font-size: 42px;
+        margin: 0;
+        font-weight: bold;
+      }
+      .text-blue {
+        color: #2980b9;
+      }
+      .text-green {
+        color: #27ae60;
+      }
+      .text-orange {
+        color: #e67e22;
+      }
+      .text-purple {
+        color: #9b59b6;
+      }
+      .text-muted {
+        color: #7f8c8d;
+        font-size: 14px;
+        margin-top: 5px;
+      }
+      .btn-light {
+        background-color: white;
+        color: #1a252f;
+        text-decoration: none;
+        padding: 8px 16px;
+        border-radius: 4px;
+        font-size: 14px;
+        font-weight: bold;
+        border: 1px solid #ccc;
+      }
+      .btn-light:hover {
+        background-color: #f8f9fa;
+      }
+      .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+        flex-grow: 1;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+      }
+      th,
+      td {
+        padding: 10px 15px;
+        border-bottom: 1px solid #e1e4e8;
+        font-size: 13px;
+      }
+      th {
+        background-color: #34495e;
+        color: white;
+        font-weight: 600;
+      }
+      tr:hover {
+        background-color: #f8f9fa;
+      }
+      .text-center {
+        text-align: center;
+      }
+      .py-4 {
+        padding-top: 1.5rem;
+        padding-bottom: 1.5rem;
+      }
+      .stok-badge {
+        background-color: #f1f3f5;
+        color: #2c3e50;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-weight: bold;
+        font-size: 12px;
+        border: 1px solid #dcdde1;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <span>🏢 RELS | Ristam Enterprise Logistics System</span>
+      <a href="/admin/" class="btn-light">⚙️ Access Admin Center</a>
+    </nav>
+
+    <div class="container">
+      <div class="grid-gudang">
+        <!-- WAREHOUSE A -->
+        <div class="card" style="border-top: 4px solid #2980b9">
+          <div class="card-header bg-blue">Warehouse A (Liquids & Chilled)</div>
+          <div class="card-body">
+            <p class="display-4 text-blue">{{ total_gudang_a }}</p>
+            <p class="text-muted">Total Stock Units Allocated</p>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Item Name</th>
+                  <th style="text-align: right">Stock Balance</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for b in semua_makanan %}{% if b.jenis_barang == 'CAIR' %}
+                <tr>
+                  <td><b>{{ b.nama_barang }}</b></td>
+                  <td style="text-align: right"><span class="stok-badge">{{ b.kuantitas }} {{ b.get_satuan_display }}</span></td>
+                </tr>
+                {% endif %}{% endfor %} {% for b in semua_buah_sayur %} {% if b.jenis_komoditas == 'DINGIN' %}
+                <tr>
+                  <td>
+                    <b>{{ b.nama_komoditas }}</b>
+                    {% if b.tanggal_kadaluwarsa %}
+                    <br /><small style="color: #e74c3c; font-weight: bold">⏳ Expired: {{ b.tanggal_kadaluwarsa|date:"d M Y" }}</small>
+                    {% endif %}
+                  </td>
+                  <td style="text-align: right"><span class="stok-badge">{{ b.kuantitas }} {{ b.get_satuan_display }}</span></td>
+                </tr>
+                {% endif %} {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- WAREHOUSE B -->
+        <div class="card" style="border-top: 4px solid #27ae60">
+          <div class="card-header bg-green">Warehouse B (Dry Food & Ambient Produce)</div>
+          <div class="card-body">
+            <p class="display-4 text-green">{{ total_gudang_b }}</p>
+            <p class="text-muted">Total Stock Units Allocated</p>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Item Name</th>
+                  <th style="text-align: right">Stock Balance</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for b in semua_makanan %}{% if b.jenis_barang == 'PADAT' %}
+                <tr>
+                  <td><b>{{ b.nama_barang }}</b></td>
+                  <td style="text-align: right"><span class="stok-badge">{{ b.kuantitas }} {{ b.get_satuan_display }}</span></td>
+                </tr>
+                {% endif %}{% endfor %} {% for b in semua_buah_sayur %} {% if b.jenis_komoditas == 'RUANGAN' %}
+                <tr>
+                  <td>
+                    <b>{{ b.nama_komoditas }}</b>
+                    {% if b.tanggal_kadaluwarsa %}
+                    <br /><small style="color: #e74c3c; font-weight: bold">⏳ Expired: {{ b.tanggal_kadaluwarsa|date:"d M Y" }}</small>
+                    {% endif %}
+                  </td>
+                  <td style="text-align: right"><span class="stok-badge">{{ b.kuantitas }} {{ b.get_satuan_display }}</span></td>
+                </tr>
+                {% endif %} {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- WAREHOUSE C -->
+        <div class="card" style="border-top: 4px solid #e67e22">
+          <div class="card-header bg-orange">Warehouse C (Men's Fashion)</div>
+          <div class="card-body">
+            <p class="display-4 text-orange">{{ total_gudang_c }}</p>
+            <p class="text-muted">Total Stock Units Allocated</p>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Item Name</th>
+                  <th style="text-align: right">Stock Balance</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for b in semua_pakaian %}{% if b.kategori_gender == 'PRIA' %}
+                <tr>
+                  <td><b>{{ b.nama_pakaian }}</b></td>
+                  <td style="text-align: right"><span class="stok-badge">{{ b.kuantitas }} {{ b.get_satuan_display }}</span></td>
+                </tr>
+                {% endif %}{% empty %}
+                <tr>
+                  <td colspan="2" class="text-center text-muted py-4">No data available.</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- WAREHOUSE D -->
+        <div class="card" style="border-top: 4px solid #9b59b6">
+          <div class="card-header bg-purple">Warehouse D (Women's Fashion)</div>
+          <div class="card-body">
+            <p class="display-4 text-purple">{{ total_gudang_d }}</p>
+            <p class="text-muted">Total Stock Units Allocated</p>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Item Name</th>
+                  <th style="text-align: right">Stock Balance</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for b in semua_pakaian %}{% if b.kategori_gender == 'WANITA' %}
+                <tr>
+                  <td><b>{{ b.nama_pakaian }}</b></td>
+                  <td style="text-align: right"><span class="stok-badge">{{ b.kuantitas }} {{ b.get_satuan_display }}</span></td>
+                </tr>
+                {% endif %}{% empty %}
+                <tr>
+                  <td colspan="2" class="text-center text-muted py-4">No data available.</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
